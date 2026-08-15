@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engylstroid</title>
+<style>
+/* === Общие стили === */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: #f0f2f5;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+min-height: 100vh;
+padding: 20px;
+}
+
+/* === Экран 1: Главное меню === */
+.main-menu {
+background-color: #ffffff;
+border-radius: 12px;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+padding: 40px;
+text-align: center;
+min-width: 360px;
+max-width: 480px;
+width: 100%;
+}
+
+.main-menu h1 {
+font-size: 32px;
+font-weight: 800;
+color: #2d3436;
+margin-bottom: 40px;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.menu-button {
+display: block;
+width: 100%;
+padding: 16px 20px;
+margin-bottom: 16px;
+font-size: 18px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1.5px;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.25s ease;
+background-color: #dfe4ea;
+color: #2d3436;
+}
+
+.menu-button:hover {
+background-color: #ced6e0;
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.menu-button.danger {
+background-color: #fd79a8;
+color: white;
+}
+
+.menu-button.danger:hover {
+background-color: #e1709a;
+}
+
+/* === Экран 2: Редактор проекта === */
+.project-editor {
+display: none;
+background-color: #ffffff;
+border-radius: 12px;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+padding: 30px;
+min-width: 360px;
+max-width: 480px;
+width: 100%;
+}
+
+.editor-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 24px;
+padding-bottom: 16px;
+border-bottom: 2px solid #dfe4ea;
+}
+
+.editor-header h2 {
+font-size: 22px;
+font-weight: 700;
+color: #2d3436;
+}
+
+.editor-header .project-label {
+background-color: #636e72;
+color: white;
+font-size: 14px;
+font-weight: 600;
+padding: 6px 16px;
+border-radius: 20px;
+text-transform: uppercase;
+cursor: pointer;
+transition: 0.2s ease;
+}
+
+.editor-header .project-label:hover {
+background-color: #2d3436;
+}
+
+.toolbar {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+margin-bottom: 24px;
+padding: 16px;
+background-color: #f8f9fa;
+border-radius: 8px;
+}
+
+.toolbar-button {
+padding: 10px 18px;
+font-size: 14px;
+font-weight: 600;
+text-transform: uppercase;
+border: 2px solid #6c5ce7;
+background: transparent;
+color: #6c5ce7;
+border-radius: 6px;
+cursor: pointer;
+transition: 0.2s ease;
+flex: 1;
+min-width: 100px;
+}
+
+.toolbar-button:hover {
+background-color: #6c5ce7;
+color: white;
+}
+
+.toolbar-button.primary {
+background-color: #6c5ce7;
+color: white;
+}
+
+.toolbar-button.primary:hover {
+background-color: #5a4bd1;
+}
+
+.code-area {
+margin-bottom: 16px;
+}
+
+.code-area textarea {
+width: 100%;
+min-height: 180px;
+padding: 16px;
+background-color: #2d3436;
+color: #dfe6e9;
+border: none;
+border-radius: 8px;
+font-family: 'Consolas', 'Courier New', monospace;
+font-size: 15px;
+line-height: 1.7;
+resize: vertical;
+outline: none;
+}
+
+.code-area textarea:focus {
+box-shadow: 0 0 0 2px #6c5ce7;
+}
+
+.run-area {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-top: 8px;
+}
+
+.run-button {
+background-color: #00b894;
+color: white;
+border: none;
+padding: 14px 32px;
+font-size: 16px;
+font-weight: 700;
+text-transform: uppercase;
+border-radius: 8px;
+cursor: pointer;
+transition: 0.2s ease;
+}
+
+.run-button:hover {
+background-color: #00a381;
+transform: translateY(-1px);
+}
+
+.back-button {
+background: transparent;
+border: 2px solid #636e72;
+color: #636e72;
+padding: 10px 24px;
+font-size: 14px;
+font-weight: 600;
+text-transform: uppercase;
+border-radius: 8px;
+cursor: pointer;
+transition: 0.2s ease;
+margin-left: auto;
+}
+
+.back-button:hover {
+background-color: #636e72;
+color: white;
+}
+
+/* === Окно для просмотра результата === */
+.window-preview {
+display: none;
+margin-top: 20px;
+background-color: white;
+border-radius: 10px;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+padding: 20px;
+text-align: center;
+border: 2px solid #dfe4ea;
+}
+
+.window-preview h3 {
+font-size: 18px;
+margin-bottom: 12px;
+color: #2d3436;
+border-bottom: 1px solid #eee;
+padding-bottom: 12px;
+}
+
+.window-preview p {
+color: #636e72;
+font-size: 15px;
+}
+
+/* === Модальное окно для ввода названия проекта === */
+.modal-overlay {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.6);
+z-index: 1000;
+justify-content: center;
+align-items: center;
+}
+
+.modal {
+background-color: white;
+border-radius: 12px;
+padding: 30px;
+box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+min-width: 320px;
+max-width: 400px;
+width: 100%;
+text-align: center;
+}
+
+.modal h3 {
+font-size: 22px;
+margin-bottom: 20px;
+color: #2d3436;
+}
+
+.modal input {
+width: 100%;
+padding: 12px 16px;
+font-size: 16px;
+border: 2px solid #dfe4ea;
+border-radius: 8px;
+margin-bottom: 20px;
+outline: none;
+transition: border-color 0.2s;
+}
+
+.modal input:focus {
+border-color: #6c5ce7;
+}
+
+.modal-buttons {
+display: flex;
+gap: 12px;
+justify-content: center;
+}
+
+.modal-button {
+padding: 10px 24px;
+font-size: 14px;
+font-weight: 600;
+text-transform: uppercase;
+border-radius: 8px;
+cursor: pointer;
+transition: 0.2s ease;
+border: none;
+}
+
+.modal-button.confirm {
+background-color: #6c5ce7;
+color: white;
+}
+
+.modal-button.confirm:hover {
+background-color: #5a4bd1;
+}
+
+.modal-button.cancel {
+background-color: #dfe4ea;
+color: #2d3436;
+}
+
+.modal-button.cancel:hover {
+background-color: #ced6e0;
+}
+</style>
+</head>
+<body>
+
+<!-- ЭКРАН 1: ГЛАВНОЕ МЕНЮ -->
+<div class="main-menu" id="mainMenu">
+<h1>Engylsgin Engine</h1>
+<button class="menu-button" id="btnCreate">Создать проект</button>
+<button class="menu-button" id="btnSelect">Выбрать проект</button>
+<button class="menu-button danger" id="btnExit">Выход</button>
+</div>
+
+<!-- ЭКРАН 2: РЕДАКТОР ПРОЕКТА -->
+<div class="project-editor" id="projectEditor">
+<div class="editor-header">
+<h2 id="projectTitle">Проект: 4</h2>
+<span class="project-label" id="saveBtnLabel" title="Сохранить проект в файл .ENGGIN">B.ENGGIN</span>
+</div>
+
+<div class="toolbar">
+<button class="toolbar-button" id="btnSave">Сохранить</button>
+<button class="toolbar-button primary" id="btnRun">Запустить</button>
+<button class="back-button" id="btnBackToMenu">В меню</button>
+</div>
+
+<div class="code-area">
+<textarea id="codeEditor" spellcheck="false">Window("Мое окно", "Это текст внутри окна")</textarea>
+</div>
+
+<div class="run-area">
+<button class="run-button" id="btnExecute">▶ Запустить</button>
+</div>
+
+<!-- Область, где появится окно по команде Window() -->
+<div class="window-preview" id="windowPreview">
+<h3 id="windowTitle">Мое окно</h3>
+<p id="windowText">Это текст внутри окна</p>
+</div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ВВОДА НАЗВАНИЯ -->
+<div class="modal-overlay" id="modalOverlay">
+<div class="modal">
+<h3>Название проекта</h3>
+<input type="text" id="projectNameInput" placeholder="Введите название..." autofocus>
+<div class="modal-buttons">
+<button class="modal-button confirm" id="modalConfirm">ОК</button>
+<button class="modal-button cancel" id="modalCancel">Отмена</button>
+</div>
+</div>
+</div>
+
+<script>
+// === Элементы DOM ===
+const mainMenu = document.getElementById('mainMenu');
+const projectEditor = document.getElementById('projectEditor');
+const windowPreview = document.getElementById('windowPreview');
+const modalOverlay = document.getElementById('modalOverlay');
+const projectNameInput = document.getElementById('projectNameInput');
+const projectTitle = document.getElementById('projectTitle');
+
+// === Кнопки главного меню ===
+document.getElementById('btnCreate').addEventListener('click', () => {
+showModal('create');
+});
+
+document.getElementById('btnSelect').addEventListener('click', () => {
+showModal('select');
+});
+
+document.getElementById('btnExit').addEventListener('click', () => {
+alert('Выход из приложения.');
+// window.close(); // не сработает в большинстве браузеров
+});
+
+// === Кнопки редактора ===
+// Обычная кнопка "Сохранить"
+document.getElementById('btnSave').addEventListener('click', saveProject);
+
+// Клик по бейджу "B.ENGGIN" — тоже сохраняет в файл
+document.getElementById('saveBtnLabel').addEventListener('click', saveProject);
+
+// Запуск программы
+document.getElementById('btnRun').addEventListener('click', runProgram);
+document.getElementById('btnExecute').addEventListener('click', runProgram);
+
+// Возврат в меню
+document.getElementById('btnBackToMenu').addEventListener('click', () => {
+projectEditor.style.display = 'none';
+mainMenu.style.display = 'block';
+windowPreview.style.display = 'none';
+});
+
+// === Модальное окно ===
+let modalMode = 'create';
+
+function showModal(mode) {
+modalMode = mode;
+modalOverlay.style.display = 'flex';
+projectNameInput.value = '';
+projectNameInput.focus();
+}
+
+document.getElementById('modalConfirm').addEventListener('click', () => {
+const projectName = projectNameInput.value.trim();
+if (!projectName) {
+alert('Пожалуйста, введите название проекта.');
+return;
+}
+
+// Устанавливаем название проекта
+projectTitle.textContent = 'Проект: ' + projectName;
+
+// Сбрасываем код на дефолтный и скрываем превью
+document.getElementById('codeEditor').value = 'Window("Мое окно", "Это текст внутри окна")';
+windowPreview.style.display = 'none';
+modalOverlay.style.display = 'none';
+
+// Показываем редактор
+showEditor();
+});
+
+document.getElementById('modalCancel').addEventListener('click', () => {
+modalOverlay.style.display = 'none';
+});
+
+// Закрытие модалки по клику вне её области
+modalOverlay.addEventListener('click', (e) => {
+if (e.target === modalOverlay) {
+modalOverlay.style.display = 'none';
+}
+});
+
+// Enter в поле ввода — подтверждает
+projectNameInput.addEventListener('keydown', (e) => {
+if (e.key === 'Enter') {
+document.getElementById('modalConfirm').click();
+}
+});
+
+// === Вспомогательные функции ===
+function showEditor() {
+mainMenu.style.display = 'none';
+projectEditor.style.display = 'block';
+}
+
+// Сохранение проекта в файл .ENGGIN
+function saveProject() {
+const code = document.getElementById('codeEditor').value;
+const projectName = projectTitle.textContent.replace('Проект: ', '');
+
+// Создаём Blob и скачиваем
+const blob = new Blob([code], { type: 'text/plain' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = projectName + '.ENGGIN';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+
+alert('Проект сохранён как ' + projectName + '.ENGGIN');
+}
+
+// Выполнение кода
+function runProgram() {
+const code = document.getElementById('codeEditor').value;
+
+// Парсим команду Window("...", "...")
+// Регулярное выражение ищет Window("заголовок", "текст")
+const match = code.match(/Window\s*\(\s*["']([^"']*)["']\s*,\s*["']([^"']*)["']\s*\)/);
+
+if (match) {
+document.getElementById('windowTitle').textContent = match[1];
+document.getElementById('windowText').textContent = match[2];
+windowPreview.style.display = 'block';
+} else {
+alert('Не удалось распознать команду. Используйте формат: Window("Заголовок", "Текст")');
+}
+}
+</script>
+
+</body>
+</html>
